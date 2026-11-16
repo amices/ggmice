@@ -1064,7 +1064,7 @@ sessionInfo()
 #> [1] stats     graphics  grDevices utils     datasets  methods   base     
 #> 
 #> other attached packages:
-#> [1] ggmice_0.1.2  ggplot2_4.0.3 mice_3.19.0  
+#> [1] ggmice_0.1.2  ggplot2_4.0.4 mice_3.19.0  
 #> 
 #> loaded via a namespace (and not attached):
 #>  [1] gtable_0.3.6       shape_1.4.6.1      xfun_0.62          bslib_0.12.0      
@@ -1082,7 +1082,7 @@ sessionInfo()
 #> [49] splines_4.6.2      fastmap_1.2.0      grid_4.6.2         cli_3.6.6         
 #> [53] magrittr_2.0.5     patchwork_1.3.2    survival_3.8-12    broom_1.0.13      
 #> [57] withr_3.0.3        scales_1.4.0       backports_1.5.1    rmarkdown_2.32    
-#> [61] otel_0.2.0         nnet_7.3-21        lme4_2.1-0         ragg_1.5.2        
+#> [61] otel_0.3.0         nnet_7.3-21        lme4_2.1-0         ragg_1.5.2        
 #> [65] evaluate_1.0.5     knitr_1.52         rbibutils_2.4.1    mgcv_1.9-4        
 #> [69] rlang_1.3.0        Rcpp_1.1.2         glue_1.8.1         minqa_1.2.8       
 #> [73] jsonlite_2.0.0     R6_2.6.1           systemfonts_1.3.2  fs_2.1.0

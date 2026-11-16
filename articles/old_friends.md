@@ -375,7 +375,7 @@ sessionInfo()
 #> [1] stats     graphics  grDevices utils     datasets  methods   base     
 #> 
 #> other attached packages:
-#> [1] patchwork_1.3.2 purrr_1.2.2     plotly_4.12.1   ggplot2_4.0.3  
+#> [1] patchwork_1.3.2 purrr_1.2.2     plotly_4.12.1   ggplot2_4.0.4  
 #> [5] mice_3.19.0     ggmice_0.1.2   
 #> 
 #> loaded via a namespace (and not attached):
@@ -399,7 +399,7 @@ sessionInfo()
 #> [52] grid_4.6.2          cli_3.6.6           magrittr_2.0.5     
 #> [55] survival_3.8-12     broom_1.0.13        withr_3.0.3        
 #> [58] scales_1.4.0        backports_1.5.1     httr_1.4.9         
-#> [61] rmarkdown_2.32      otel_0.2.0          nnet_7.3-21        
+#> [61] rmarkdown_2.32      otel_0.3.0          nnet_7.3-21        
 #> [64] lme4_2.1-0          ragg_1.5.2          evaluate_1.0.5     
 #> [67] knitr_1.52          rbibutils_2.4.1     viridisLite_0.4.3  
 #> [70] rlang_1.3.0         Rcpp_1.1.2          glue_1.8.1         
