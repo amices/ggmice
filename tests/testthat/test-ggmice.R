@@ -38,6 +38,28 @@ test_that("complete data plot", {
   expect_s3_class(ggmice(imp2, ggplot2::aes(bmi)), "ggplot")
 })
 
+test_that("discrete axis expansion and clipping depend on missingness", {
+  p_x_obs <- ggmice(dat, ggplot2::aes(age2, bmi)) + ggplot2::geom_point()
+  b_x_obs <- ggplot2::ggplot_build(p_x_obs)
+  expect_lt(b_x_obs$layout$panel_params[[1]]$x.range[1], 1)
+  expect_equal(p_x_obs$coordinates$clip, "off")
+
+  p_y_obs <- ggmice(dat, ggplot2::aes(bmi, age2)) + ggplot2::geom_point()
+  b_y_obs <- ggplot2::ggplot_build(p_y_obs)
+  expect_lt(b_y_obs$layout$panel_params[[1]]$y.range[1], 1)
+  expect_equal(p_y_obs$coordinates$clip, "off")
+
+  p_x_miss <- ggmice(dat, ggplot2::aes(hyp, age)) + ggplot2::geom_point()
+  b_x_miss <- ggplot2::ggplot_build(p_x_miss)
+  expect_equal(b_x_miss$layout$panel_params[[1]]$x.range[1], 1)
+  expect_equal(p_x_miss$coordinates$clip, "off")
+
+  p_both_obs <- ggmice(dat, ggplot2::aes(age2, age)) + ggplot2::geom_point()
+  b_both_obs <- ggplot2::ggplot_build(p_both_obs)
+  expect_lt(b_both_obs$layout$panel_params[[1]]$x.range[1], 1)
+  expect_equal(p_both_obs$coordinates$clip, "on")
+})
+
 test_that("incorrect data", {
   expect_error(ggmice(NA))
   expect_error(ggmice("test"))

@@ -159,20 +159,17 @@ ggmice <- function(data = NULL,
 
   # edit plot to display missing values on the axes
   if (is.data.frame(data) &&
-      !is.null(mapping$x) && !is.null(mapping$y)) {
+      !is.null(mapping$x) && !is.null(mapping$y) &&
+      any(where_xy)) {
     gg <- gg +
       ggplot2::coord_cartesian(clip = "off")
-    if (!is.null(mapping$x)) {
-      if (vrb_x %nin% vrbs_num) {
-        gg <- gg +
-          ggplot2::scale_x_discrete(expand = ggplot2::expansion(add = c(0, 0.6)))
-      }
+    if (all(vrb_x %nin% vrbs_num) && anyNA(data[, vrb_x])) {
+      gg <- gg +
+        ggplot2::scale_x_discrete(expand = ggplot2::expansion(add = c(0, 0.6)))
     }
-    if (!is.null(mapping$y)) {
-      if (vrb_y %nin% vrbs_num) {
-        gg <- gg +
-          ggplot2::scale_y_discrete(expand = ggplot2::expansion(add = c(0, 0.6)))
-      }
+    if (all(vrb_y %nin% vrbs_num) && anyNA(data[, vrb_y])) {
+      gg <- gg +
+        ggplot2::scale_y_discrete(expand = ggplot2::expansion(add = c(0, 0.6)))
     }
   }
 
